@@ -25,11 +25,23 @@ int dequeue() {
     return val;
 }
 
+void display() {
+    if (front == -1) return;
+    int i = front;
+    while (1) {
+        printf("%d ", q[i]);
+        if (i == rear) break;
+        i = (i + 1) % CAP;
+    }
+    printf("\n");
+}
+
 int main() {
     enqueue(10);
     enqueue(20);
     enqueue(30);
     printf("Dequeued: %d\n", dequeue());
     enqueue(40);
+    display();
     return 0;
 }
