@@ -32,7 +32,15 @@ int search(struct Node *root, int k) {
         if (k == root->key) return 1;
         root = (k < root->key) ? root->left : root->right;
     }
+    free_tree(root);
     return 0;
+}
+
+void free_tree(struct Node *root) {
+    if (!root) return;
+    free_tree(root->left);
+    free_tree(root->right);
+    free(root);
 }
 
 int main() {
