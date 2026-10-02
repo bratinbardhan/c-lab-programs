@@ -27,6 +27,14 @@ void inorder(struct Node *root) {
     inorder(root->right);
 }
 
+int search(struct Node *root, int k) {
+    while (root) {
+        if (k == root->key) return 1;
+        root = (k < root->key) ? root->left : root->right;
+    }
+    return 0;
+}
+
 int main() {
     struct Node *root = NULL;
     int vals[] = {50, 30, 70, 20, 40, 60, 80};
