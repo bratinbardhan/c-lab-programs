@@ -8,7 +8,7 @@ void init_table() {
 }
 
 int insert_key(int k) {
-    int idx = k % SIZE;
+    int idx = ((k % SIZE) + SIZE) % SIZE;
     for (int step = 0; step < SIZE; step++) {
         int pos = (idx + step) % SIZE;
         if (table[pos] == -1) {
